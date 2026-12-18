@@ -1,7 +1,7 @@
 use async_trait::async_trait;
 #[cfg(feature = "clap")]
 use clap::Parser;
-use jiff::{Span, Timestamp, Unit};
+use jiff::{SignedDuration, Timestamp};
 
 #[cfg(feature = "clap")]
 use crate::clap::ClapCommand;
@@ -13,7 +13,7 @@ pub fn format_time(t: Timestamp) -> String {
 }
 
 /// Format a relative point in time in a human-readable way.
-pub fn format_relative_time(d: Span) -> String {
+pub fn format_relative_time(d: SignedDuration) -> String {
     if d.is_positive() {
         format!("in {}", format_duration(d.abs()))
     } else {
@@ -22,8 +22,8 @@ pub fn format_relative_time(d: Span) -> String {
 }
 
 /// Format a duration in a human-readable way.
-pub fn format_duration(d: Span) -> String {
-    let total = d.abs().total(Unit::Second).unwrap() as i64;
+pub fn format_duration(d: SignedDuration) -> String {
+    let total = d.abs().as_secs();
     let secs = total % 60;
     let mins = (total / 60) % 60;
     let hours = (total / 60 / 60) % 24;
